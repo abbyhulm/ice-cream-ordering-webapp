@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth';
 
@@ -12,28 +12,9 @@ import { AuthService } from '../../services/auth';
   styleUrl: './login.css',
 })
 export class Login {
-
+  private authService = inject(AuthService);
   private router = inject(Router);
 
-  email = '';
-  password = '';
-
-  onLogin(): void {
-    console.log('LOGIN CLICKED');
-
-    if (this.email === 'admin@test.com' && this.password === '1234') {
-      console.log('LOGIN SUCCESS');
-
-      localStorage.setItem('isLoggedIn', 'true');
-
-      this.router.navigateByUrl('/home');
-    } else {
-      console.log('LOGIN BYPASS MODE');
-
-      localStorage.setItem('isLoggedIn', 'true');
-
-      this.router.navigateByUrl('/home');
-    }
   email = '';
   password = '';
   loading = false;
@@ -47,12 +28,14 @@ export class Login {
     this.loading = true;
 
     this.authService.login(this.email, this.password).subscribe({
-      next: (response) => {
+      next: (response: any) => {
         this.loading = false;
         console.log('Login success:', response);
-        alert('Login successful');
+        localStorage.setItem('auth_token', response?.token ?? 'true');
+        localStorage.setItem('user_role', response?.role ?? 'customer');
+        this.router.navigate(['/home']);
       },
-      error: (error) => {
+      error: (error: unknown) => {
         this.loading = false;
         console.error('Login failed:', error);
         alert('Login failed. Please check your email and password.');

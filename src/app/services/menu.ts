@@ -12,19 +12,18 @@ export interface IceCreamItem {
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class MenuService {
-
   async getMenuItems(): Promise<IceCreamItem[]> {
     const querySnapshot = await getDocs(collection(db, 'menu'));
 
     const items: IceCreamItem[] = [];
 
-    querySnapshot.forEach((doc) => {
+    querySnapshot.forEach((doc: any) => {
       items.push({
         id: doc.id,
-        ...(doc.data() as IceCreamItem)
+        ...(doc.data() as IceCreamItem),
       });
     });
 

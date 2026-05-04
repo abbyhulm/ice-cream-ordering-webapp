@@ -13,19 +13,13 @@ import { OrderConfirmation } from './order-confirmation/order-confirmation';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
-
   { path: 'login', component: Login },
   { path: 'register', component: Register },
-
   { path: 'home', component: Home },
-  { path: 'menu', component: Menu },  
-
+  { path: 'menu', component: Menu },
   { path: 'admin', component: AdminDashboard },
   { path: 'admin/menu', component: ManageMenu },
   { path: 'admin/orders', component: ManageOrders },
-
-  { path: '**', redirectTo: 'login' }
-];
   { path: 'checkout', component: Checkout },
   { path: 'about', component: About },
   { path: 'order-confirmation/:id', component: OrderConfirmation },

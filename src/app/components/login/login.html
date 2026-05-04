@@ -2,11 +2,6 @@
   <div class="card shadow p-4 mx-auto auth-card">
     <h2 class="text-center mb-4">Login</h2>
 
-    <form (ngSubmit)="onLogin()" #loginForm="ngForm">
-
-      <div class="mb-3">
-        <label>Email</label>
-        <input
     <form (ngSubmit)="onLogin()">
       <div class="mb-3">
         <label for="login-email" class="form-label">Email</label>
@@ -22,8 +17,6 @@
       </div>
 
       <div class="mb-3">
-        <label>Password</label>
-        <input
         <label for="login-password" class="form-label">Password</label>
         <input
           id="login-password"
@@ -32,14 +25,6 @@
           [(ngModel)]="password"
           name="password"
           required
-        />
-      </div>
-
-      <button
-        type="submit"
-        class="btn btn-primary w-100"
-      >
-        Login
           placeholder="Enter your password"
         />
       </div>
