@@ -33,6 +33,8 @@ export class Login {
         console.log('Login success:', response);
         localStorage.setItem('auth_token', response?.token ?? 'true');
         localStorage.setItem('user_role', response?.role ?? 'customer');
+        localStorage.setItem('user_name', response?.name ?? 'User');
+        localStorage.setItem('user_email', response?.email ?? this.email);
         this.router.navigate(['/home']);
       },
       error: (error: unknown) => {

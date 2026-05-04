@@ -12,7 +12,7 @@ import { About } from './components/about/about';
 import { OrderConfirmation } from './order-confirmation/order-confirmation';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'login', component: Login },
   { path: 'register', component: Register },
   { path: 'home', component: Home },
@@ -20,8 +20,11 @@ export const routes: Routes = [
   { path: 'admin', component: AdminDashboard },
   { path: 'admin/menu', component: ManageMenu },
   { path: 'admin/orders', component: ManageOrders },
+  { path: 'cart', component: Checkout },
   { path: 'checkout', component: Checkout },
   { path: 'about', component: About },
+  { path: 'order-status', component: OrderConfirmation },
+  { path: 'schedule-pickup', component: Checkout },
   { path: 'order-confirmation/:id', component: OrderConfirmation },
-  { path: '**', redirectTo: 'login' },
+  { path: '**', redirectTo: 'home' },
 ];

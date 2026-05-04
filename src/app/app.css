@@ -19,6 +19,24 @@ main {
   margin: 2rem 0;
 }
 
+.back-button {
+  background: #2c3e50;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.back-button:hover {
+  background: #34495e;
+  transform: translateY(-1px);
+}
+
 /* Global styles */
 * {
   margin: 0;
