@@ -35,6 +35,7 @@ export class NavbarComponent implements OnInit {
   }
 
   private initializeUser(): void {
+  const updateUser = () => {
     const userName = localStorage.getItem('user_name');
     const userEmail = localStorage.getItem('user_email');
     const userRole = localStorage.getItem('user_role') as 'customer' | 'admin' | null;
@@ -49,13 +50,28 @@ export class NavbarComponent implements OnInit {
     } else {
       this.userSubject.next(null);
     }
-  }
+  };
+
+  updateUser();
+  window.addEventListener('storage', updateUser);
+  setInterval(updateUser, 1000);
+}
 
   private initializeItemCount(): void {
-    const savedCount = localStorage.getItem('cart_count');
-    if (savedCount) {
-      this.itemCountSubject.next(parseInt(savedCount, 10));
-    }
+    const updateCount = () => {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const total = cart.reduce((sum: number, item: any) => sum + item.quantity, 0);
+      this.itemCountSubject.next(total);
+    };
+
+    // Run on load
+    updateCount();
+
+    // Listen for changes across tabs
+    window.addEventListener('storage', updateCount);
+
+    // Poll every second to catch same-tab updates
+    setInterval(updateCount, 1000);
   }
 
   updateItemCount(count: number): void {
@@ -70,6 +86,7 @@ export class NavbarComponent implements OnInit {
     localStorage.removeItem('user_email');
     this.itemCountSubject.next(0);
     localStorage.removeItem('cart_count');
+    localStorage.removeItem('cart');
     this.userSubject.next(null);
     this.router.navigate(['/login']);
   }

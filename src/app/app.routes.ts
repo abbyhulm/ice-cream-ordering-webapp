@@ -10,6 +10,8 @@ import { Menu } from './components/menu/menu';
 import { Checkout } from './components/checkout/checkout';
 import { About } from './components/about/about';
 import { OrderConfirmation } from './order-confirmation/order-confirmation';
+import { Customization } from './components/customization/customization';
+import { CartComponent } from './components/cart/cart';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -17,10 +19,11 @@ export const routes: Routes = [
   { path: 'register', component: Register },
   { path: 'home', component: Home },
   { path: 'menu', component: Menu },
+  { path: 'customize', component: Customization },
+  { path: 'cart', component: CartComponent },
   { path: 'admin', component: AdminDashboard },
   { path: 'admin/menu', component: ManageMenu },
   { path: 'admin/orders', component: ManageOrders },
-  { path: 'cart', component: Checkout },
   { path: 'checkout', component: Checkout },
   { path: 'about', component: About },
   { path: 'order-status', component: OrderConfirmation },

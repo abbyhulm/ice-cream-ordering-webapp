@@ -1,0 +1,112 @@
+<div class="customize-page">
+
+  <button class="back-btn" (click)="goBack()">← Back to Menu</button>
+
+  <div class="customize-layout" *ngIf="item; else loading">
+
+    <!-- LEFT: Item Preview -->
+    <div class="item-preview">
+      <div class="item-image-wrap">
+        <img *ngIf="item.image; else imgPlaceholder"
+             [src]="item.image" [alt]="item.name" class="item-image" />
+        <ng-template #imgPlaceholder>
+          <div class="item-image-placeholder">🍨</div>
+        </ng-template>
+      </div>
+
+      <div class="item-info">
+        <h1 class="item-name">{{ item.name }}</h1>
+        <p class="item-desc">{{ item.description || 'A delicious treat made fresh daily.' }}</p>
+        <p class="base-price">Base price: ${{ basePrice | number:'1.2-2' }}</p>
+      </div>
+
+      <!-- Live Order Summary -->
+      <div class="order-summary-card">
+        <h3>Your Selection</h3>
+        <div class="summary-row">
+          <span>Size</span>
+          <span>{{ selectedSize.label }} ({{ selectedSize.oz }})</span>
+        </div>
+        <div class="summary-row">
+          <span>Toppings</span>
+          <span>{{ selectedToppings.length > 0 ? selectedToppings.join(', ') : 'None' }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Quantity</span>
+          <span>{{ quantity }}</span>
+        </div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span class="total-price">${{ totalPrice | number:'1.2-2' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Customization Controls -->
+    <div class="customization-panel">
+
+      <!-- Size Selection -->
+      <section class="option-section">
+        <h2 class="option-title">
+          <span class="option-icon">📏</span> Choose Your Size
+        </h2>
+        <div class="size-options">
+          <button *ngFor="let size of sizes" class="size-btn"
+            [class.selected]="selectedSize.label === size.label"
+            (click)="selectSize(size)">
+            <span class="size-label">{{ size.label }}</span>
+            <span class="size-oz">{{ size.oz }}</span>
+            <span class="size-price">${{ (basePrice * size.multiplier) | number:'1.2-2' }}</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Toppings -->
+      <section class="option-section">
+        <h2 class="option-title">
+          <span class="option-icon">🍫</span>
+          Choose Toppings
+          <span class="topping-count">({{ selectedToppings.length }}/4 selected)</span>
+        </h2>
+        <div class="toppings-grid">
+          <button *ngFor="let topping of toppingOptions" class="topping-btn"
+            [class.selected]="isToppingSelected(topping.name)"
+            [class.disabled]="selectedToppings.length >= 4 && !isToppingSelected(topping.name)"
+            (click)="toggleTopping(topping.name)">
+            <span class="topping-emoji">{{ topping.emoji }}</span>
+            <span class="topping-name">{{ topping.name }}</span>
+            <span class="topping-check" *ngIf="isToppingSelected(topping.name)">✓</span>
+          </button>
+        </div>
+        <p class="topping-note" *ngIf="selectedToppings.length >= 4">
+          Maximum 4 toppings selected. Remove one to swap.
+        </p>
+      </section>
+
+      <!-- Quantity -->
+      <section class="option-section">
+        <h2 class="option-title">
+          <span class="option-icon">🔢</span> Quantity
+        </h2>
+        <div class="quantity-control">
+          <button class="qty-btn" (click)="adjustQuantity(-1)" [disabled]="quantity <= 1">−</button>
+          <span class="qty-value">{{ quantity }}</span>
+          <button class="qty-btn" (click)="adjustQuantity(1)" [disabled]="quantity >= 10">+</button>
+        </div>
+      </section>
+
+      <!-- Add to Cart -->
+      <div class="cta-section">
+        <button class="add-to-cart-btn" (click)="addToCart()">
+          🛒 Add to Cart — ${{ totalPrice | number:'1.2-2' }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <ng-template #loading>
+    <div class="loading-state"><p>Loading item...</p></div>
+  </ng-template>
+
+</div>

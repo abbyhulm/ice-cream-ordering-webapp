@@ -1,0 +1,89 @@
+<div class="cart-page">
+  <div class="cart-header">
+    <h1>🛒 Your Cart</h1>
+    <span class="item-count" *ngIf="cartItems.length > 0">
+      {{ totalItems }} {{ totalItems === 1 ? 'item' : 'items' }}
+    </span>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-cart" *ngIf="cartItems.length === 0">
+    <div class="empty-icon">🍦</div>
+    <h2>Your cart is empty</h2>
+    <p>Looks like you haven't added anything yet. Browse our menu to get started!</p>
+    <button class="btn-primary" (click)="continueShopping()">Browse Menu</button>
+  </div>
+
+  <!-- Cart Content -->
+  <div class="cart-layout" *ngIf="cartItems.length > 0">
+
+    <div class="cart-items">
+      <div class="cart-item-card" *ngFor="let item of cartItems; let i = index">
+
+        <div class="item-img-wrap">
+          <img *ngIf="item.image; else noImg" [src]="item.image" [alt]="item.name" />
+          <ng-template #noImg><div class="img-placeholder">🍨</div></ng-template>
+        </div>
+
+        <div class="item-details">
+          <h3 class="item-name">{{ item.name }}</h3>
+          <p class="item-size">Size: <strong>{{ item.size }}</strong></p>
+          <p class="item-toppings" *ngIf="item.toppings && item.toppings.length > 0">
+            Toppings: <strong>{{ item.toppings.join(', ') }}</strong>
+          </p>
+          <p class="item-toppings" *ngIf="!item.toppings || item.toppings.length === 0">No toppings</p>
+          <p class="item-unit-price">${{ item.price | number:'1.2-2' }} each</p>
+        </div>
+
+        <div class="item-qty">
+          <button class="qty-btn" (click)="adjustQuantity(i, -1)">−</button>
+          <span class="qty-value">{{ item.quantity }}</span>
+          <button class="qty-btn" (click)="adjustQuantity(i, 1)" [disabled]="item.quantity >= 10">+</button>
+        </div>
+
+        <div class="item-subtotal">
+          <span class="subtotal-price">${{ item.subtotal | number:'1.2-2' }}</span>
+          <button class="remove-btn" (click)="removeItem(i)">🗑</button>
+        </div>
+
+      </div>
+
+      <div class="cart-actions-row">
+        <button class="btn-ghost" (click)="continueShopping()">← Continue Shopping</button>
+        <button class="btn-danger-ghost" (click)="clearCart()">Clear Cart</button>
+      </div>
+    </div>
+
+    <!-- Order Summary Sidebar -->
+    <div class="order-summary">
+      <h2>Order Summary</h2>
+
+      <div class="summary-lines">
+        <div class="summary-line" *ngFor="let item of cartItems">
+          <span>{{ item.name }} × {{ item.quantity }}</span>
+          <span>${{ item.subtotal | number:'1.2-2' }}</span>
+        </div>
+      </div>
+
+      <div class="summary-divider"></div>
+
+      <div class="summary-total-row">
+        <span>Total</span>
+        <span class="summary-total-price">${{ subtotal | number:'1.2-2' }}</span>
+      </div>
+
+      <div class="pickup-note">
+        <span class="pickup-icon">📍</span>
+        <div>
+          <strong>Store Pickup Only</strong>
+          <p>123 Main Street, Fargo, ND 58102<br />Pay at pickup — cash or card.</p>
+        </div>
+      </div>
+
+      <button class="checkout-btn" (click)="proceedToCheckout()">
+        Proceed to Checkout →
+      </button>
+    </div>
+
+  </div>
+</div>
